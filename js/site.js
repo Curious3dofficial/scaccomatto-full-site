@@ -1,6 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
-let calm = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('still');
+let calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* A text box that never changes size: it is always as big as its longest message,
@@ -271,10 +271,6 @@ const lost = $('.lost img'); if (lost) { let x = 0; lost.addEventListener('point
 const row = $('.lineup'); if (row) $$('.row a', row).forEach(a => a.addEventListener('pointerenter', () => { if (calm) return; row.classList.remove('snap'); void row.offsetWidth; row.classList.add('snap'); }));
 
 }
-
-/* ---------- pause button for all of it ---------- */
-const mo = $('#motion'), moLabel = steady(mo, ['Pause the animations', 'Play the animations']); const showMo = () => { const s = root.classList.contains('still'); mo.setAttribute('aria-pressed', s); moLabel(s ? 'Play the animations' : 'Pause the animations'); }; showMo();
-mo.addEventListener('click', () => { const s = root.classList.toggle('still'); calm = s || matchMedia('(prefers-reduced-motion: reduce)').matches; try { s ? localStorage.setItem('still', 1) : localStorage.removeItem('still'); } catch {} showMo(); });
 
 /* ---------- moving between pages ----------
    A browser wipes the screen for an instant whenever it opens a new page, and no animation can hide that.
